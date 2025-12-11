@@ -4,7 +4,7 @@ module.exports = {
         extend: {
             colors: {
                 brand: {
-                    red: '#5a005a', // Updated to deep purple
+                    red: '#700457', // Updated to deep purple
                     dark: '#1a1a1a',
                 }
             }
