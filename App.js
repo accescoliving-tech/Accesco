@@ -1,85 +1,55 @@
 import { StatusBar } from 'expo-status-bar';
-import { Text, View, TextInput, TouchableOpacity, ScrollView, Image, ImageBackground } from 'react-native';
+import { Text, View, TouchableOpacity, ScrollView, Image, ImageBackground } from 'react-native';
 import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-
+import CalculatorScreen from './CalculatorScreen';
 // --- COMPONENTS ---
 
 // 1. The Financial Calculator
-const CalculatorScreen = ({ onBack }) => {
-  const [amount, setAmount] = useState('');
-  const [rate, setRate] = useState('');
-  const [years, setYears] = useState('');
-  const [monthlyPayment, setMonthlyPayment] = useState(null);
 
-  const calculateLoan = () => {
-    const p = parseFloat(amount);
-    const r = parseFloat(rate) / 100 / 12;
-    const n = parseFloat(years) * 12;
 
-    if (isNaN(p) || isNaN(r) || isNaN(n) || n === 0) {
-      setMonthlyPayment(0);
-      return;
-    }
-    const payment = (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-    setMonthlyPayment(payment);
-  };
 
-  return (
-    <View className="flex-1 bg-slate-50">
-      <View className="bg-brand-red pt-14 pb-8 px-6 rounded-b-3xl shadow-lg">
-        <TouchableOpacity onPress={onBack} className="mb-4 flex-row items-center">
-          <Ionicons name="arrow-back" size={24} color="white" />
-          <Text className="text-white ml-2 font-medium">Back to Home</Text>
-        </TouchableOpacity>
-        <Text className="text-3xl font-bold text-white">Loan Calculator</Text>
-        <Text className="text-fuchsia-100 mt-1">Plan your financial future</Text>
-      </View>
 
-      <ScrollView className="flex-1 px-6 pt-8">
-        <View className="space-y-5">
-          <InputGroup label="Loan Amount ($)" value={amount} onChange={setAmount} placeholder="10000" />
-          <InputGroup label="Interest Rate (%)" value={rate} onChange={setRate} placeholder="5.5" />
-          <InputGroup label="Loan Term (Years)" value={years} onChange={setYears} placeholder="5" />
 
-          <TouchableOpacity
-            className="w-full bg-brand-red py-4 rounded-xl shadow-md mt-4 active:opacity-90"
-            onPress={calculateLoan}
-          >
-            <Text className="text-white text-center font-bold text-lg">Calculate Payment</Text>
-          </TouchableOpacity>
-        </View>
-
-        {monthlyPayment !== null && (
-          <View className="mt-8 bg-white p-8 rounded-2xl border border-fuchsia-100 shadow-sm items-center">
-            <Text className="text-slate-500 font-medium uppercase tracking-widest text-xs">Monthly Payment</Text>
-            <Text className="text-4xl font-black text-brand-red mt-2">${monthlyPayment.toFixed(2)}</Text>
-          </View>
-        )}
-      </ScrollView>
-    </View>
-  );
-};
-
-const InputGroup = ({ label, value, onChange, placeholder }) => (
-  <View>
-    <Text className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 ml-1">{label}</Text>
-    <TextInput
-      className="w-full bg-white border border-slate-200 rounded-xl p-4 text-lg font-semibold text-slate-800 focus:border-brand-red"
-      placeholder={placeholder}
-      placeholderTextColor="#cbd5e1"
-      keyboardType="numeric"
-      value={value}
-      onChangeText={onChange}
-    />
-  </View>
-);
 
 // 2. The Landing Page (Based on your Image)
 const LandingScreen = ({ onLaunchCalculator }) => {
   return (
     <ScrollView className="flex-1 bg-white" showsVerticalScrollIndicator={false}>
+
+      {/* --- BENTO GRID SERVICES --- */}
+      <View className="px-4 pt-6 pb-4 bg-slate-50">
+        <Text className="text-lg font-bold text-slate-900 mb-4 px-1">Explore Services</Text>
+        <View className="flex-row flex-wrap justify-between gap-y-3">
+          <ServiceCard
+            title="GroMart"
+            subTitle="Fresh Groceries"
+            badge="FAST DELIVERY"
+            img="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1000&auto=format&fit=crop"
+          />
+          <ServiceCard
+            title="Dineout"
+            subTitle="Book Tables"
+            badge="FLAT 20% OFF"
+            img={require('./assets/dineout.jpg')}
+          />
+          <ServiceCard
+            title="InstaStyle"
+            subTitle="Fashion Store"
+            badge="NEW ARRIVALS"
+            img="https://images.unsplash.com/photo-1445205170230-053b83016050"
+          />
+          <ServiceCard
+            title="Eat-Feast"
+            subTitle="Food Delivery"
+            badge="Collect coupons"
+            img={require('./assets/delivery.jpg')}
+          />
+        </View>
+      </View>
+
+
 
       {/* --- HERO SECTION --- */}
       <View className="relative h-[500px]">
@@ -98,7 +68,7 @@ const LandingScreen = ({ onLaunchCalculator }) => {
             <Text className="text-white text-4xl font-bold leading-tight mb-2">
               Upgrade your lifestyle with
             </Text>
-            <Text className="text-white text-4xl font-bold text-[#5a005a] mb-6">
+            <Text className="text-white text-4xl font-bold text-[#700457] mb-6">
               ACCESCO
             </Text>
 
@@ -124,20 +94,7 @@ const LandingScreen = ({ onLaunchCalculator }) => {
       </View>
 
 
-      {/* --- SERVICES CAROUSEL --- */}
-      <View className="bg-slate-50 py-10">
-        <View className="px-6 mb-6">
-          <Text className="text-center text-xs font-bold text-slate-400 uppercase mb-2">Ecosystem</Text>
-          <Text className="text-center text-2xl font-bold text-slate-900">Everything You Need</Text>
-        </View>
 
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 24, gap: 16 }}>
-          <ServiceCard title="GroMart" img="https://images.unsplash.com/photo-1441986300917-64674bd600d8" />
-          <ServiceCard title="Dineout Cloud" img={require('./assets/dineout.jpg')} />
-          <ServiceCard title=" InstaStyle" img="https://images.unsplash.com/photo-1445205170230-053b83016050" />
-          <ServiceCard title="Eat-Feast" img={require('./assets/delivery.jpg')} />
-        </ScrollView>
-      </View>
 
       {/* --- FEATURES GRID --- */}
       <View className="p-6 py-10">
@@ -154,12 +111,12 @@ const LandingScreen = ({ onLaunchCalculator }) => {
 
       {/* --- ABOUT SECTION --- */}
       <View className="p-6 my-4">
-         <Text className="text-l font-bold text-brand-red uppercase mb-4">About Us</Text>
+        <Text className="text-l font-bold text-brand-red uppercase mb-4">About Us</Text>
         <Image
           source={{ uri: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1000&auto=format&fit=crop' }}
           className="w-full h-48 rounded-2xl mb-6"
         />
-       
+
         <Text className="text-2xl font-bold text-slate-900 mb-4">Empowering Digital Excellence Since Day One</Text>
         <Text className="text-slate-500 leading-6 mb-6">
           We bring creative design, genuine collaboration, and lifestyle integration to the center of your ecosystem.
@@ -174,20 +131,6 @@ const LandingScreen = ({ onLaunchCalculator }) => {
         </View>
       </View>
 
-      
-
-      {/* --- FEATURES GRID --- */}
-    { /* <View className="p-6 py-10">
-        <Text className="text-center text-2xl font-bold text-slate-900 mb-8">Built for Excellence</Text>
-        <View className="flex-row flex-wrap justify-between">
-          <GridItem icon="flash-outline" title="Lightning Fast" />
-          <GridItem icon="lock-closed-outline" title="Secure & Trusted" />
-          <GridItem icon="phone-portrait-outline" title="Cross Platform" />
-          <GridItem icon="layers-outline" title="All-in-One" />
-          <GridItem icon="heart-outline" title="Privacy First" />
-          <GridItem icon="trending-up-outline" title="Always Improving" />
-        </View>
-      </View> */}
 
       {/* --- CTA / CALCULATOR BANNER --- */}
       <View className="mx-4 mb-10 rounded-2xl overflow-hidden bg-brand-red relative">
@@ -237,19 +180,29 @@ const StatItem = ({ label, value }) => (
 
 const FeatureCard = ({ icon, title }) => (
   <View className="w-[48%] bg-slate-50 p-4 rounded-xl mb-2 border border-slate-100">
-    <Ionicons name={icon} size={20} color="#5a005a" />
+    <Ionicons name={icon} size={20} color="#700457" />
     <Text className="font-bold text-slate-800 mt-2 text-sm">{title}</Text>
   </View>
 );
 
-const ServiceCard = ({ title, img }) => {
+const ServiceCard = ({ title, subTitle, badge, img }) => {
   const imageSource = typeof img === 'string' ? { uri: img } : img;
   return (
-    <View className="w-64 h-40 rounded-xl overflow-hidden relative">
+    <View className="w-[48%] h-48 rounded-2xl overflow-hidden relative shadow-sm bg-white">
       <Image source={imageSource} className="absolute inset-0 w-full h-full" resizeMode="cover" />
-      <View className="absolute inset-0 bg-black/40 p-4 justify-end">
-        <Text className="text-white font-bold text-lg">{title}</Text>
-        <Text className="text-white/80 text-xs">Explore now →</Text>
+      <View className="absolute inset-0 bg-black/40" />
+
+      {/* Content Overlay */}
+      <View className="absolute inset-0 p-4 justify-between">
+        {badge && (
+          <View className="self-start bg-white/90 px-2 py-1 rounded-md">
+            <Text className="text-[10px] font-bold text-brand-red uppercase">{badge}</Text>
+          </View>
+        )}
+        <View className={!badge ? "mt-auto" : ""}>
+          <Text className="text-white font-black text-xl leading-6 shadow-sm">{title}</Text>
+          {subTitle && <Text className="text-white/90 text-xs font-medium mt-1">{subTitle}</Text>}
+        </View>
       </View>
     </View>
   );
@@ -258,7 +211,7 @@ const ServiceCard = ({ title, img }) => {
 const GridItem = ({ icon, title }) => (
   <View className="w-[48%] bg-white p-4 mb-4 rounded-xl border border-slate-100 items-start shadow-sm">
     <View className="bg-fuchsia-50 p-2 rounded-lg mb-3">
-      <Ionicons name={icon} size={20} color="#5a005a" />
+      <Ionicons name={icon} size={20} color="#700457" />
     </View>
     <Text className="font-bold text-slate-800 text-sm">{title}</Text>
     <Text className="text-slate-400 text-xs mt-1">this is just a text holder for now</Text>
@@ -278,7 +231,7 @@ function AppContent() {
       {/* Simple Header */}
       <View className="flex-row items-center justify-between px-6 py-4 bg-white z-10">
         <View className="flex-row items-center">
-          <Image source={require('./assets/logo.png')} className="w-8 h-8 rounded mr-2" resizeMode="contain" />
+          <Image source={require('./assets/icon.png')} className="w-8 h-8 rounded mr-2" resizeMode="contain" />
           <Text className="text-slate-900 font-bold text-xl tracking-tight">ACCESCO</Text>
         </View>
         <TouchableOpacity>
@@ -288,7 +241,9 @@ function AppContent() {
 
       {/* Screen Content */}
       {currentScreen === 'landing' ? (
-        <LandingScreen onLaunchCalculator={() => setCurrentScreen('calculator')} />
+        <LandingScreen
+          onLaunchCalculator={() => setCurrentScreen('calculator')}
+        />
       ) : (
         <CalculatorScreen onBack={() => setCurrentScreen('landing')} />
       )}
